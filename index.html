@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BudgetBites — Eat Well. Spend Less.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --border: #e8e4dc;
+  --accent: #2d5016;
+  --accent-lime: #c8f045;
+  --accent-orange: #ff6b35;
+  --text: #1a1a18;
+  --muted: #8a8780;
+  --soft: #f0ece3;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 30px; height: 30px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.65rem;
+  color: var(--accent-lime);
+  flex-shrink: 0;
+}
+.nav-logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  background: var(--accent);
+  color: var(--accent-lime) !important;
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  transition: transform 0.15s, box-shadow 0.15s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(45,80,22,0.2); color: var(--accent-lime) !important; }
+
+@media (max-width: 540px) {
+  .nav-links { gap: 1rem; }
+  .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 5rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--accent-lime);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 420px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.email-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 420px;
+  margin: 0 auto 1rem;
+  flex-wrap: wrap;
+}
+
+.email-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--soft);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.email-input:focus { border-color: var(--accent); }
+.email-input::placeholder { color: var(--muted); }
+
+.cta-btn {
+  background: var(--accent);
+  color: var(--accent-lime);
+  border: none;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: inline-block;
+  text-decoration: none;
+}
+.cta-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(45,80,22,0.25); }
+.cta-btn:active { transform: translateY(0); }
+
+.hero-fine {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── TOP FEATURES ── */
+.top-features {
+  padding: 3rem 1.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.feature-item { }
+.feature-icon {
+  width: 52px; height: 52px;
+  background: var(--accent);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin: 0 auto 0.75rem;
+}
+
+.feature-item h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+.feature-item p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* ── SECTION COMMONS ── */
+section {
+  padding: 4rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+section:nth-child(even) { background: var(--surface); }
+section:nth-child(odd) { background: var(--bg); }
+
+.section-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+/* ── BENEFITS ── */
+.benefit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 680px;
+  margin: 0 auto 3.5rem;
+}
+.benefit-row:last-child { margin-bottom: 0; }
+.benefit-row.reverse { direction: rtl; }
+.benefit-row.reverse > * { direction: ltr; }
+
+.benefit-image {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  overflow: hidden;
+  position: relative;
+}
+.benefit-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,240,69,0.08), transparent);
+  border-radius: 18px;
+}
+
+.benefit-text h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.01em;
+}
+.benefit-text p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.benefit-check {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.check-dot {
+  width: 16px; height: 16px;
+  background: var(--accent-lime);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.5rem;
+  color: var(--accent);
+  font-weight: 900;
+}
+
+/* ── SOCIAL PROOF ── */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  max-width: 680px;
+  margin: 2.5rem auto 0;
+}
+
+.review-card {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.2rem;
+}
+
+.reviewer {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-text {
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.55;
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.review-name {
+  font-size: 0.75rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.stars { color: #f5a623; font-size: 0.7rem; letter-spacing: 0.05em; }
+
+/* ── HOW IT WORKS ── */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  max-width: 680px;
+  margin: 2.5rem auto 2rem;
+}
+
+.step-card {
+  text-align: center;
+}
+
+.step-screen {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  aspect-ratio: 3/2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+.step-num {
+  position: absolute;
+  top: 8px; left: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--accent-lime);
+  opacity: 0.6;
+}
+
+.step-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+.step-card p { font-size: 0.75rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+.hiw-detail {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+.hiw-detail strong { color: var(--text); font-weight: 500; }
+
+/* ── PRICING ── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 680px;
+  margin: 2.5rem auto 0;
+}
+
+.price-card {
+  background: var(--soft);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem 1.2rem;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.price-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.price-card.featured {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.price-card.featured .price-sub { color: rgba(255,255,255,0.6); }
+.price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+
+.popular-badge {
+  position: absolute;
+  top: -10px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent-lime);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.price-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.price-tier {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.price-amount {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.price-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+
+.price-features {
+  list-style: none;
+  text-align: left;
+}
+.price-features li {
+  font-size: 0.75rem;
+  color: var(--text);
+  font-weight: 300;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.price-features li:last-child { border-bottom: none; }
+.price-features li::before { content: '✓'; color: var(--accent-lime); font-weight: 700; font-size: 0.7rem; flex-shrink: 0; }
+.price-card.featured .price-features li::before { color: var(--accent-lime); }
+.price-card.featured .price-features li { border-color: rgba(255,255,255,0.15); }
+
+/* ── FAQS ── */
+.faqs-list {
+  max-width: 680px;
+  margin: 2rem auto 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 0;
+}
+.faq-item:first-child { border-top: 1px solid var(--border); }
+
+.faq-q {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+}
+.faq-q::after {
+  content: '+';
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.faq-item.open .faq-q::after { transform: rotate(45deg); color: var(--accent); }
+
+.faq-a {
+  font-size: 0.87rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.65;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+  padding-top: 0;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-top: 0.75rem; }
+
+.final-cta {
+  background: #000;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  border-bottom: none;
+}
+.final-cta .section-title { color: black; }
+.final-cta .section-desc { color: black(255,255,255,0.6); margin: 0 auto 2.5rem; }
+.final-cta .email-input { background: black(255,255,255,0.1); border-color: black(255,255,255,0.2); color: black; }
+.final-cta .email-input::placeholder { color: black(255,255,255,0.45); }
+.final-cta .email-input:focus { border-color: var(--accent-lime); }
+.final-cta .cta-btn { background: var(--accent-lime); color: var(--accent); }
+.final-cta .hero-fine { color: black; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem 1.5rem;
+}
+
+.footer-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.6rem;
+}
+
+.footer-logo-icon {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--accent-lime);
+  flex-shrink: 0;
+}
+
+.footer-logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.footer-about {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 220px;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-col-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.footer-col a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 300;
+  transition: color 0.15s;
+}
+.footer-col a:hover { color: var(--text); }
+
+.footer-bottom {
+  max-width: 680px;
+  margin: 1.5rem auto 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+@media (max-width: 540px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-links { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── SUCCESS STATE ── */
+.success-msg {
+  display: none;
+  background: var(--accent-lime);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+/* ── COMING SOON ── */
+.coming-soon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 680px;
+  margin: 2.5rem auto 0;
+}
+
+.cs-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.cs-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cs-card::before {
+  content: 'COMING SOON';
+  position: absolute;
+  top: 12px; right: -22px;
+  background: var(--accent-lime);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 2rem;
+  transform: rotate(35deg);
+  transform-origin: center;
+}
+
+.cs-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.cs-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.cs-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.cs-tag {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.65rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 540px) {
+  .features-grid, .reviews-grid, .steps-grid, .pricing-grid, .coming-soon-grid { grid-template-columns: 1fr; }
+  .benefit-row { grid-template-columns: 1fr; }
+  .benefit-row.reverse { direction: ltr; }
+  .email-form { flex-direction: column; }
+  .email-input { min-width: unset; }
+  .cta-btn { width: 100%; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero > * { animation: fadeUp 0.6s ease both; }
+.hero h1 { animation-delay: 0.05s; }
+.hero p { animation-delay: 0.15s; }
+.email-form { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">BB</div>
+      <span class="nav-logo-name">BudgetBites</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#benefits">Features</a></li>
+      <li><a href="#proof">Reviews</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#coming-soon">Roadmap</a></li>
+      <li><a href="#faqs">FAQs</a></li>
+      <li><a href="#waitlist" class="nav-cta">Join Waitlist →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-badge">Join the Waitlist 🎓</div>
+  <h1>Eat well.<br><em>Spend nothing.</em></h1>
+  <p>Swipe recipes tailored to your budget, activity level, and local store. Healthy eating finally makes sense on a student income.</p>
+  <a href="#waitlist" class="cta-btn" style="display:inline-block; text-decoration:none; margin-bottom:1rem;">Join the Waitlist →</a>
+  <p class="hero-fine">Free during beta · No credit card · Unsubscribe anytime</p>
+</div>
+
+<!-- ── TOP FEATURES ── -->
+<div class="top-features">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">📍</div>
+      <h4>Local Stores</h4>
+      <p>Recipes use ingredients from Mercadona, Lidl, Carrefour and more near you.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💸</div>
+      <h4>Budget-First</h4>
+      <p>Set your weekly limit. We only show meals you can actually afford.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🏃</div>
+      <h4>Activity-Matched</h4>
+      <p>Calories and macros adapt to whether you're at a desk or the gym.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── BENEFITS ── -->
+<section id="benefits">
+  <div class="container">
+
+    <!-- Benefit 1 -->
+    <div class="benefit-row">
+      <div class="benefit-image">🥗</div>
+      <div class="benefit-text">
+        <p class="section-label">Benefit 01</p>
+        <h3>Recipes that fit your wallet — not the other way around</h3>
+        <p>No more opening a recipe and realising you can't afford two of the ingredients. Every meal on BudgetBites is costed to your exact weekly budget.</p>
+        <div class="benefit-check">
+          <div class="check-item"><div class="check-dot">✓</div> Cost shown per meal before you commit</div>
+          <div class="check-item"><div class="check-dot">✓</div> Ingredients grouped by supermarket aisle</div>
+          <div class="check-item"><div class="check-dot">✓</div> Weekly spending tracker built in</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefit 2 -->
+    <div class="benefit-row reverse">
+      <div class="benefit-image">📱</div>
+      <div class="benefit-text">
+        <p class="section-label">Benefit 02</p>
+        <h3>Swipe to plan your week in under 60 seconds</h3>
+        <p>Like a dating app, but for dinner. Swipe right to save recipes you love, left to skip. Your weekly meal plan builds itself around your choices.</p>
+        <div class="benefit-check">
+          <div class="check-item"><div class="check-dot">✓</div> Tinder-style recipe discovery</div>
+          <div class="check-item"><div class="check-dot">✓</div> Auto-builds a 7-day meal plan</div>
+          <div class="check-item"><div class="check-dot">✓</div> Generates a single shopping list</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefit 3 -->
+    <div class="benefit-row">
+      <div class="benefit-image">🥦</div>
+      <div class="benefit-text">
+        <p class="section-label">Benefit 03</p>
+        <h3>Nutrition that moves with your lifestyle</h3>
+        <p>Whether you're cramming for exams or training five days a week, BudgetBites adjusts protein, carbs and calories to what your body actually needs that week.</p>
+        <div class="benefit-check">
+          <div class="check-item"><div class="check-dot">✓</div> Sedentary to athlete activity modes</div>
+          <div class="check-item"><div class="check-dot">✓</div> Macro breakdown per recipe</div>
+          <div class="check-item"><div class="check-dot">✓</div> Vegan, vegetarian, omnivore options</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SOCIAL PROOF ── -->
+<section id="proof">
+  <div class="container" style="text-align:center;">
+    <p class="section-label" style="margin:0 auto 0.5rem;">Social Proof</p>
+    <h2 class="section-title">Students actually like it</h2>
+    <p class="section-desc" style="margin:0 auto;">We tested with 200 students across Madrid, Barcelona and Valencia. Here's what they said.</p>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="reviewer">👩‍🎓</div>
+        <p class="review-text">"I was spending €70/week on random food shopping. BudgetBites got me down to €38 with better meals."</p>
+        <div class="review-name">Alba R., UPM Madrid</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">👨‍💻</div>
+        <p class="review-text">"The swipe thing sounds gimmicky but it actually makes deciding what to eat so much faster and kind of fun."</p>
+        <div class="review-name">Mikel T., UB Barcelona</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">🧑‍🔬</div>
+        <p class="review-text">"I'm training 4x a week. Finding high-protein meals under €3 used to take ages — now it takes 30 seconds."</p>
+        <div class="review-name">Lucía M., UV Valencia</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="container" style="text-align:center;">
+    <p class="section-label" style="margin:0 auto 0.5rem;">How It Works</p>
+    <h2 class="section-title">Three steps to better meals</h2>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-screen">
+          <span class="step-num">1</span>
+          🗓️
+        </div>
+        <h4>Tell us about you</h4>
+        <p>Location, budget, activity level. Takes 45 seconds.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-screen">
+          <span class="step-num">2</span>
+          👆
+        </div>
+        <h4>Swipe your favourites</h4>
+        <p>Right to save, left to skip. Your plan builds itself.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-screen">
+          <span class="step-num">3</span>
+          🛒
+        </div>
+        <h4>Shop once, eat all week</h4>
+        <p>Get one consolidated list for your local store.</p>
+      </div>
+    </div>
+
+    <div class="hiw-detail">
+      <strong>No subscriptions to meal kits, no overpriced ingredients, no food waste.</strong> BudgetBites works with what's already on the shelves at your nearest Mercadona or Lidl — recipes are costed in real time so what you see is what you actually pay.
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing" style="text-align:center;">
+  <div class="container">
+    <p class="section-label" style="margin:0 auto 0.5rem;">Pricing</p>
+    <h2 class="section-title">Free while we're in beta</h2>
+    <p class="section-desc" style="margin: 0 auto 0.5rem;">Waitlist members lock in their tier permanently. Pick yours now.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <span class="price-icon">🥬</span>
+        <div class="price-tier">Basic</div>
+        <div class="price-amount">Free</div>
+        <div class="price-sub">Always free</div>
+        <ul class="price-features">
+          <li>20 recipes / month</li>
+          <li>Budget tracker</li>
+          <li>1 diet preference</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <span class="price-icon">🥗</span>
+        <div class="price-tier">Student</div>
+        <div class="price-amount">€2.99</div>
+        <div class="price-sub">per month</div>
+        <ul class="price-features">
+          <li>Unlimited recipes</li>
+          <li>Full meal planner</li>
+          <li>Shopping list export</li>
+          <li>All diet modes</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <span class="price-icon">🏋️</span>
+        <div class="price-tier">Athlete</div>
+        <div class="price-amount">€5.99</div>
+        <div class="price-sub">per month</div>
+        <ul class="price-features">
+          <li>Everything in Student</li>
+          <li>Macro tracking</li>
+          <li>Calorie auto-adjust</li>
+          <li>Priority store prices</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMING SOON ── -->
+<section id="coming-soon" style="text-align:center;">
+  <div class="container">
+    <p class="section-label" style="margin:0 auto 0.5rem;">What's Next</p>
+    <h2 class="section-title">Features on the roadmap 👀</h2>
+    <p class="section-desc" style="margin:0 auto;">We're just getting started. Join the waitlist and help shape what we build next.</p>
+
+    <div class="coming-soon-grid">
+      <div class="cs-card">
+        <span class="cs-icon">🏠</span>
+        <h4>Roommate Mode</h4>
+        <p>Split a shared weekly shop with your flatmates. One plan, shared costs, zero arguments about what to cook.</p>
+        <span class="cs-tag">Q4 2025</span>
+      </div>
+      <div class="cs-card">
+        <span class="cs-icon">📚</span>
+        <h4>Exam Week Mode</h4>
+        <p>Brain-fuel recipes that take under 10 minutes. High-focus, high-protein meals for when you genuinely have no time.</p>
+        <span class="cs-tag">Q4 2025</span>
+      </div>
+      <div class="cs-card">
+        <span class="cs-icon">🤖</span>
+        <h4>AI Pantry Assistant</h4>
+        <p>Tell us what's in your fridge and we'll generate a recipe on the spot. Zero waste, maximum creativity.</p>
+        <span class="cs-tag">Q1 2026</span>
+      </div>
+      <div class="cs-card">
+        <span class="cs-icon">🏆</span>
+        <h4>Gamified Savings</h4>
+        <p>Earn badges, build streaks and level up your savings. Watch your weekly spend drop — and actually feel good about it.</p>
+        <span class="cs-tag">Q1 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQS ── -->
+<section id="faqs">
+  <div class="container">
+    <p class="section-label">FAQs</p>
+    <h2 class="section-title">Questions? We've got you.</h2>
+
+    <div class="faqs-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Which supermarkets does BudgetBites support?</div>
+        <div class="faq-a">We currently support Mercadona, Lidl, Carrefour, Día and Aldi across Spain. We're adding more stores across Europe throughout 2025. Enter your postcode and we'll tell you which stores are near you.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How accurate are the ingredient prices?</div>
+        <div class="faq-a">Prices are sourced from store APIs and updated weekly. They may vary slightly by location and promotions, but we typically show a conservative estimate so you're never caught short at the checkout.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">I'm vegan / lactose intolerant — will it work for me?</div>
+        <div class="faq-a">Yes! You can set dietary preferences (vegan, vegetarian, omnivore) as well as allergen filters (dairy-free, gluten-free, nut-free). Recipes that don't match are filtered out completely — you'll never accidentally swipe something you can't eat.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do I need to cook? I'm a complete beginner.</div>
+        <div class="faq-a">BudgetBites is built for people who barely know how to boil water. Every recipe has a difficulty rating, and we have a whole category of "5-ingredient, 15-minute" meals specifically for kitchen beginners. Step-by-step instructions are clear and jargon-free.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">When does the app launch?</div>
+        <div class="faq-a">We're targeting a public beta in Q3 2025. Sign up above and you'll be among the first to get access — early users also lock in their pricing tier permanently, even as we raise prices after launch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta" id="waitlist">
+  <p class="section-label" style="color:rgba(255,255,255,0.45); text-align:center;">Ready?</p>
+  <h2 class="section-title">Join 1,200+ students on the waitlist</h2>
+  <p class="section-desc">Be first to access BudgetBites when we launch. Free during beta — no card needed.</p>
+  <form class="email-form" style="justify-content:center;" onsubmit="submitEmail(event,'footer')">
+    <input class="email-input" type="email" placeholder="your@email.com" required>
+    <button class="cta-btn" type="submit">Join the Waitlist →</button>
+  </form>
+  <div class="success-msg" id="success-footer" style="max-width:420px;margin:0.75rem auto 0;">🎉 You're on the list! We'll be in touch soon.</div>
+  <p class="hero-fine" style="margin-top:0.75rem;">Free during beta · No credit card · Unsubscribe anytime</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <div class="footer-logo-icon">BB</div>
+        <span class="footer-logo-name">BudgetBites</span>
+      </div>
+      <p class="footer-tagline">Eat better. Spend smarter.</p>
+      <p class="footer-about">Helping students discover affordable, delicious meals without the stress of meal planning.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <a href="#benefits">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 BudgetBites. Built for student founders, tested for real life.
+  </div>
+</footer>
+
+<script>
+function submitEmail(e, id) {
+  e.preventDefault();
+  const form = e.target;
+  const successEl = document.getElementById('success-' + id);
+  form.style.display = 'none';
+  successEl.style.display = 'block';
+  // In production: POST email to your backend/Airtable/Mailchimp here
+}
+
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
